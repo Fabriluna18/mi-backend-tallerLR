@@ -6,7 +6,7 @@ import {
   updateServicio,
   desactivarServicio,
   reactivarServicio,
-} from "../controllers/servicioscontroller.js";
+} from "../controllers/serviciosController.js";
 import verificarToken from "../middleware/authMiddleware.js";
 
 const router = Router();
@@ -18,6 +18,3 @@ router.put(   "/servicios/:id",              verificarToken, updateServicio);
 router.patch( "/servicios/:id/desactivar",   verificarToken, desactivarServicio);
 router.patch( "/servicios/:id/reactivar",     verificarToken, reactivarServicio);
 export default router;
-
-
-console.log("hola");

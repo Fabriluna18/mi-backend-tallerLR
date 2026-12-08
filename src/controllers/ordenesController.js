@@ -137,16 +137,4 @@ export const getMecanicos = async (req, res) => {
     res.status(500).json({ message: "Error al obtener mecánicos" });
   }
 };
-
-// ── GET /api/servicios ─────────────────────────────────
-export const getServicios = async (req, res) => {
-  try {
-    const [rows] = await db.query(
-      "SELECT id_servicio, nombre, precio_base FROM servicios WHERE activo = 1 ORDER BY nombre"
-    );
-    res.json(rows);a
-  } catch (error) {
-    console.error("Error getServicios:", error);
-    res.status(500).json({ message: "Error al obtener servicios" });
-  }
-};
+// GET /api/servicios vive en servicioscontroller.js

@@ -10,19 +10,20 @@ import {
   addVehiculoCliente,
   deleteVehiculo
 } from "../controllers/clientesController.js";
+import verificarToken from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
 // Rutas existentes
-router.get("/clientes", getClientes);
-router.post("/clientes", createCliente);
-router.put("/clientes/:id", updateCliente);
-router.patch("/clientes/:id/desactivar", desactivarCliente);
-router.patch("/clientes/:id/reactivar", reactivarCliente);
+router.get("/clientes", verificarToken, getClientes);
+router.post("/clientes", verificarToken, createCliente);
+router.put("/clientes/:id", verificarToken, updateCliente);
+router.patch("/clientes/:id/desactivar", verificarToken, desactivarCliente);
+router.patch("/clientes/:id/reactivar", verificarToken, reactivarCliente);
 
 // NUEVAS RUTAS para múltiples vehículos
-router.get("/clientes/:id/vehiculos", getVehiculosCliente);
-router.post("/clientes/:id/vehiculos", addVehiculoCliente);
-router.delete("/vehiculos/:id", deleteVehiculo);
+router.get("/clientes/:id/vehiculos", verificarToken, getVehiculosCliente);
+router.post("/clientes/:id/vehiculos", verificarToken, addVehiculoCliente);
+router.delete("/vehiculos/:id", verificarToken, deleteVehiculo);
 
 export default router;

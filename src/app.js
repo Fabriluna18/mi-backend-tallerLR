@@ -6,7 +6,7 @@ import passwordResetRoutes from "./routes/passwordResetRoutes.js"
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import clientesRoutes from "./routes/clientesRoutes.js";
 import ordenesRoutes from "./routes/ordenesRoutes.js";
-import serviciosRoutes from "./routes/serviciosRoutes.js";
+import serviciosRoutes from "./routes/serviciosroutes.js";
 import inventarioRoutes from "./routes/inventarioRoutes.js";
 import empleadosRoutes from "./routes/empleadosRoutes.js";
 import cajaRoutes from "./routes/cajaRoutes.js";

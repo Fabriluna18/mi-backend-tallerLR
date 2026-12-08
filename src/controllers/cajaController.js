@@ -102,7 +102,7 @@ export const getCajaHoy = async (req, res) => {
     SELECT
       c.*,
       u.nombre AS usuario_nombre,
-      u.tipo_usuario AS usuario_rol  /* ✅ AGREGAR ESTA LÍNEA */
+      u.rol AS usuario_rol
     FROM caja c
     LEFT JOIN usuarios u
     ON u.id_usuario = c.usuario_id
@@ -233,7 +233,7 @@ export const getCajaHoy = async (req, res) => {
       SELECT
         c.*,
         u.nombre AS usuario_nombre,
-        u.tipo_usuario AS usuario_rol  /* ✅ AGREGAR ESTA LÍNEA */
+        u.rol AS usuario_rol
       FROM caja c
       LEFT JOIN usuarios u
       ON u.id_usuario = c.usuario_id

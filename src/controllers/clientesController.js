@@ -54,7 +54,7 @@ export const getClientes = async (req, res) => {
 export const createCliente = async (req, res) => {
   const { nombre, dni, telefono, email, vehiculo } = req.body;
 
-  if (req.usuario.rol === "admin") {
+  if (req.user.rol === "admin") {
     return res.status(403).json({
       message: "No autorizado",
     });
